@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f2">
+  <title>Handwritting Trainer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2370253b'/%3E%3Cpath d='m17 47 3-11 23-23 8 8-23 23zM16 52h33' stroke='white' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#practice"><span class="brand-mark" data-icon="logo"></span><span>Handwritting<br>Trainer</span></a>
+    <nav aria-label="Workspace">
+      <div class="eyebrow nav-title">Workspace</div>
+      <a href="#practice" data-view="practice"><span data-icon="grid"></span>Practice desk</a>
+      <a href="#syllabus" data-view="syllabus"><span data-icon="book"></span>Syllabus library</a>
+      <a href="#notes" data-view="notes"><span data-icon="note"></span>Saved notes</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="device-card">
+        <span class="device-icon" data-icon="tablet"></span>
+        <strong>Practice on iPad</strong>
+        <p id="device-copy">Use Apple Pencil to write on your practice canvas.</p>
+        <button id="pair-side" class="text-button">Connect device <span data-icon="arrow-right"></span></button>
+      </div>
+      <div class="profile"><span class="avatar" data-icon="user"></span><span><strong>My workspace</strong><small>Personal studio</small></span></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumbs"><button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" data-icon="menu"></button><span data-icon="home"></span><span>Workspace</span><span data-icon="chevron"></span><strong id="breadcrumb">Practice desk</strong></div>
+      <button class="button secondary pair-top" id="pair-top"><span data-icon="tablet"></span><span id="pair-label">Connect iPad</span></button>
+    </header>
+    <main class="main">
+      <section id="practice-view">
+        <div class="page-intro">
+          <div><div class="eyebrow kicker"><span></span> Study studio</div><h1>Practice desk</h1><p>Build muscle memory, one formula at a time.</p></div>
+          <button class="button primary" id="upload-main"><span data-icon="upload"></span> Upload syllabus</button>
+        </div>
+        <div class="desk-grid">
+          <section class="card canvas-card" aria-labelledby="canvas-title">
+            <div class="card-heading"><div class="heading-group"><span class="small-icon" data-icon="pen"></span><div><h2 id="canvas-title">Writing canvas</h2><p>Work out the prompt in your own handwriting.</p></div></div><button class="icon-btn expand-button" id="expand" aria-label="Expand writing canvas" data-icon="expand"></button></div>
+            <div class="paper-area">
+              <div class="toolbar" aria-label="Drawing tools">
+                <div class="tools">
+                  <button class="icon-btn selected" aria-label="Pen" aria-pressed="true" data-tool="pen" data-icon="pen"></button>
+                  <button class="icon-btn" aria-label="Eraser" aria-pressed="false" data-tool="eraser" data-icon="eraser"></button>
+                  <span class="tool-divider"></span>
+                  <button class="icon-btn" id="undo" aria-label="Undo" data-icon="undo" disabled></button>
+                  <button class="icon-btn" id="redo" aria-label="Redo" data-icon="redo" disabled></button>
+                </div>
+                <div class="tools colors" aria-label="Ink color">
+                  <button class="swatch selected" style="--ink:#30272a" data-color="#30272a" aria-label="Charcoal ink" aria-pressed="true"></button>
+                  <button class="swatch" style="--ink:#903c50" data-color="#903c50" aria-label="Burgundy ink" aria-pressed="false"></button>
+                  <button class="swatch" style="--ink:#506c91" data-color="#506c91" aria-label="Blue ink" aria-pressed="false"></button>
+                  <span class="tool-divider"></span>
+                  <button class="icon-btn" id="clear" aria-label="Clear canvas" data-icon="trash" disabled></button>
+                </div>
+              </div>
+              <div class="paper" id="paper">
+                <canvas id="writing" aria-label="Writing area. Use a stylus, touch, or mouse to draw."></canvas>
+                <div id="paper-empty" class="paper-empty"><span data-icon="pen"></span><strong>Make it stick.</strong><small>Write your answer here</small></div>
+              </div>
+            </div>
+            <div class="canvas-footer"><span class="input-label"><span class="status-dot"></span><span id="input-label">Mouse, touch &amp; Apple Pencil</span></span><button class="button secondary" id="save-note"><span data-icon="bookmark"></span> Save note</button></div>
+          </section>
+          <div class="desk-right">
+            <section class="card prompt-card" aria-labelledby="prompt-heading">
+              <div class="prompt-heading"><div class="heading-group"><span class="small-icon rose" data-icon="sparkle"></span><h2 id="prompt-heading">Practice prompt</h2></div><span id="prompt-count" class="counter"></span></div>
+              <div class="progress-track"><div id="prompt-progress"></div></div>
+              <div class="prompt-body">
+                <div id="prompt-topic" class="topic"></div>
+                <h3 id="prompt-title"></h3>
+                <p id="prompt-detail"></p>
+                <div class="formula-art" id="formula-art" aria-hidden="true"><span></span><i>✧</i><b>✦</b></div>
+                <div class="answer" id="hint-text" hidden></div>
+                <div class="answer" id="answer-text" hidden></div>
+              </div>
+              <div class="prompt-actions"><button class="text-button hint-button" id="hint"><span data-icon="bulb"></span> Show hint</button><button class="text-button" id="answer">Reveal answer</button></div>
+              <div class="prompt-footer"><button class="icon-btn previous" id="previous" aria-label="Previous prompt" data-icon="arrow-left"></button><button class="button primary" id="next">Next prompt <span data-icon="arrow-right"></span></button></div>
+            </section>
+            <section class="card source-card"><span class="small-icon source-icon" data-icon="doc"></span><div><div class="eyebrow">Active syllabus</div><h2 id="source-title">Mathematics Essentials</h2><p id="source-detail"></p></div><a class="icon-btn" href="#syllabus" aria-label="Open syllabus library" data-icon="arrow-up-right"></a></section>
+          </div>
+        </div>
+      </section>
+      <section id="syllabus-view" hidden>
+        <div class="page-intro"><div><div class="eyebrow kicker"><span></span> Study studio</div><h1>Syllabus library</h1><p>Turn your course material into prompts you can practice by hand.</p></div><button class="button primary" id="upload-library"><span data-icon="upload"></span> Upload syllabus</button></div>
+        <div class="library" id="library"></div>
+      </section>
+      <section id="notes-view" hidden>
+        <div class="page-intro"><div><div class="eyebrow kicker"><span></span> Study studio</div><h1>Saved notes</h1><p>Revisit your handwritten work and download a copy.</p></div><a class="button primary" href="#practice"><span data-icon="pen"></span> Start writing</a></div>
+        <div class="library" id="notes"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="upload-dialog">
+  <form id="upload-form">
+    <div class="dialog-header"><h2>Upload syllabus</h2><button type="button" class="icon-btn close-dialog" aria-label="Close" data-icon="close"></button></div>
+    <p>Add course material to generate formula, definition, and recall prompts.</p>
+    <label class="file-zone" for="files"><span data-icon="upload"></span><strong>Choose syllabus files</strong><small>PDF, DOCX, TXT, or Markdown · up to 10 MB per file</small></label>
+    <input type="file" id="files" multiple accept=".pdf,.docx,.txt,.md">
+    <label for="paste">Or paste course material</label><textarea id="paste" rows="5" placeholder="Example: Kinetic energy: KE = ½mv²"></textarea>
+    <div id="import-status" class="message" role="status"></div>
+    <button class="button primary" type="submit">Generate prompts <span data-icon="sparkle"></span></button>
+  </form>
+</dialog>
+<dialog id="pair-dialog">
+  <div class="dialog-header"><h2>Connect an iPad</h2><button type="button" class="icon-btn close-dialog" aria-label="Close" data-icon="close"></button></div>
+  <p>Open this site in Safari to write directly with Apple Pencil, or pair your iPad to mirror its ink on this screen.</p>
+  <div id="pair-content"></div>
+</dialog>
+<dialog id="confirm-dialog">
+  <form method="dialog">
+    <div class="dialog-header"><h2 id="confirm-title"></h2></div><p id="confirm-copy"></p>
+    <div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" value="yes">Continue</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

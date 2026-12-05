@@ -1,0 +1,11 @@
+node_modules/
+.env
+.DS_Store
+__pycache__/
+
+dist/
+.sites-runtime/
+.env.*
+!.env.example
+.vercel/
+.openai/hosting.json

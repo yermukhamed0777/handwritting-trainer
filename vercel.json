@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --omit=optional",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "public",
+  "regions": ["iad1"],
+  "rewrites": [
+    {"source": "/api/pair/:action", "destination": "/api/pair?action=:action"}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}]}
+  ]
+}
