@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
 const types = {
@@ -22,7 +23,11 @@ assets['/'] = assets['/index.html'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist/server', { recursive: true });
 await mkdir('dist/.openai', { recursive: true });
-await cp('.openai/hosting.json', 'dist/.openai/hosting.json');
+if (existsSync('.openai/hosting.json')) {
+  await cp('.openai/hosting.json', 'dist/.openai/hosting.json');
+} else {
+  console.warn('Note: .openai/hosting.json not found; skipping optional OpenAI hosting manifest copy.');
+}
 const pairing = await readFile('hosting/pairing.mjs', 'utf8');
 const worker = await readFile('hosting/worker.mjs', 'utf8');
 await writeFile('dist/server/index.js', `const assets = ${JSON.stringify(assets)};\n${pairing}\n${worker}`);
